@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemandIQ | Secure Access</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+
+
+
+    
+<!-- LOGIN / REGISTER -->
+<div id="authScreen" class="auth-screen">
+  <section class="auth-art">
+    <div class="brand brand-light">
+      <span class="brand-mark">D</span>
+      <span>Demand<span class="brand-iq">IQ</span></span>
+    </div>
+
+    <div class="auth-copy">
+      <span class="eyebrow">DYNAMIC PRICING & DEMAND INTELLIGENCE PLATFORM</span>
+      <h1>Turn demand<br>into <em>decisions.</em></h1>
+      <p>
+        Understand what sells, where demand rises, and when to adjust your
+        price — across every industry.
+      </p>
+      <div class="mini-stats">
+        <div><b>360°</b><small>Demand visibility</small></div>
+        <div><b>Live</b><small>Pricing insights</small></div>
+        <div><b>Multi-industry</b><small>One platform</small></div>
+      </div>
+    </div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+  </section>
+
+  <section class="auth-panel">
+    <form id="authForm" class="auth-card">
+      <div class="brand auth-brand">
+        <span class="brand-mark">D</span>
+        <span>Demand<span class="brand-iq">IQ</span></span>
+      </div>
+
+      <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
+      <h2 id="authTitle">Sign in to your workspace</h2>
+      <p class="muted" id="authSubtitle">
+        Your demand intelligence, all in one place.
+      </p>
+
+      <div id="nameField" class="field hidden">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" autocomplete="name"
+               placeholder="Your name">
+      </div>
+
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email"
+               autocomplete="email" placeholder="you@company.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" minlength="8"
+               placeholder="At least 8 characters" required>
+      </div>
+
+      <button class="btn btn-primary btn-full" type="submit" id="authSubmit">
+        Sign in <span>→</span>
+      </button>
+
+      <p id="authMessage" class="form-message"></p>
+
+      <p class="switch-auth">
+        <span id="switchText">New to DemandIQ?</span>
+        <button type="button" id="switchAuth">Create account</button>
+      </p>
+
+      <p class="demo-note">DYNAMIC PRICING & DEMAND INTELLIGENCE PLATFORM · JWT authentication</p>
+    </form>
+  </section>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app-shell hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand sidebar-brand">
+      <span class="brand-mark">D</span>
+      <span>Demand<span class="brand-iq">IQ</span></span>
+    </div>
+
+    <div class="workspace">
+      <div class="workspace-icon">D</div>
+      <div>
+        <b>Demand workspace</b>
+        <small>Business intelligence</small>
+      </div>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="overview">
+        <span class="nav-icon">◫</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="businesses">
+        <span class="nav-icon">▦</span> Businesses
+      </button>
+      <button class="nav-item" data-page="outlets">
+        <span class="nav-icon">⌖</span> Outlets & locations
+      </button>
+      <button class="nav-item" data-page="products">
+        <span class="nav-icon">◇</span> Products & services
+      </button>
+      <button class="nav-item" data-page="sales">
+        <span class="nav-icon">↗</span> Sales & bookings
+      </button>
+      <button class="nav-item" data-page="inventory">
+        <span class="nav-icon">▤</span> Inventory & capacity
+      </button>
+
+      <div class="nav-label nav-label-gap">INTELLIGENCE</div>
+
+      <button class="nav-item" data-page="demand">
+        <span class="nav-icon">⌁</span> Demand analytics
+      </button>
+      <button class="nav-item" data-page="prediction">
+        <span class="nav-icon">◷</span> Demand prediction
+      </button>
+      <button class="nav-item" data-page="pricing">
+        <span class="nav-icon">↕</span> Dynamic pricing
+        <span class="nav-pill">AI</span>
+      </button>
+      <button class="nav-item" data-page="approvals">
+        <span class="nav-icon">✓</span> Price approvals
+      </button>
+      <button class="nav-item" data-page="history">
+        <span class="nav-icon">◴</span> Price history
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-icon">✳</div>
+        <b>Make smarter moves</b>
+        <p>Use demand signals to guide your next pricing decision.</p>
+        <button data-page="pricing" class="help-link">
+          Explore recommendations ↗
+        </button>
+      </div>
+      <button id="logoutBtn" class="logout">
+        <span>⇥</span> Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+
+      <label class="dashboard-search" for="dashboardSearch">
+        <span aria-hidden="true">⌕</span>
+        <input id="dashboardSearch" type="search"
+               placeholder="Search dashboard data..." autocomplete="off">
+      </label>
+
+      <div class="breadcrumbs">
+        <span>Workspace</span>
+        <span class="crumb-slash">/</span>
+        <b id="crumbTitle">Overview</b>
+      </div>
+
+      <div class="top-actions">
+        <div class="status-live"><span></span> Workspace</div>
+        <button class="icon-btn" id="refreshBtn" title="Refresh data">⟳</button>
+        <div class="avatar" id="userAvatar">U</div>
+        <div class="user-meta">
+          <b id="userEmail">User</b>
+          <small id="userRole">Workspace member</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow" id="pageEyebrow">
+            YOUR BUSINESS AT A GLANCE
+          </div>
+          <h1 id="pageTitle">Good morning. <span>Here's the pulse.</span></h1>
+          <p id="pageDescription">
+            See what is moving, where demand is building, and which decisions
+            need your attention.
+          </p>
+        </div>
+
+        <div class="heading-actions">
+          <select id="industryFilter" class="select-control">
+            <option value="all">All industries</option>
+            <option>Retail & e-commerce</option>
+            <option>Hospitality</option>
+            <option>Transport & travel</option>
+            <option>Rental services</option>
+            <option>Events & entertainment</option>
+            <option>Energy & utilities</option>
+            <option>SaaS & digital services</option>
+          </select>
+          <button id="primaryAction" class="btn btn-primary">
+            ＋ <span>New business</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+      <div id="pageView"></div>
+
+      <footer class="footer">
+        <span>DemandIQ · Dynamic Pricing &amp; Demand Intelligence</span>
+        <span>Built for decisions, not guesswork.</span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
